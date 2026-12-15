@@ -1,0 +1,27 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"steps": [
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"permalink_structure": "/%postname%/"
+			}
+		},
+		{
+			"step": "activateTheme",
+			"themeFolderName": "proofmark"
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "/wordpress/wp-content/plugins/client-portal/client-portal.php"
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "/wordpress/wp-content/plugins/ask-this-site/ask-this-site.php"
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/portal-demo/seed.php';"
+		}
+	]
+}

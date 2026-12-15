@@ -1,0 +1,37 @@
+/*
+Theme Name: Proofmark
+Description: Small theme for the made-up Proofmark Print Club. Demo only.
+Version: 0.1.0
+Author: Aaron Smith
+License: GPL-2.0-or-later
+*/
+:root { --ink: #14191c; --muted: #55616a; --line: #d5dadd; --paper: #f7f8f8; --cyan: #00657f; --magenta: #c0005e; --yellow: #f5c400; }
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 1.05rem/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+a { color: var(--cyan); }
+:focus-visible { outline: 3px solid #e0a800; outline-offset: 2px; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: -.02em; margin: 0 0 1rem; }
+.wrap-page { width: min(68rem, 100% - 2.5rem); margin-inline: auto; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: #fff; z-index: 10; }
+.demo-bar { padding: .4rem 1rem; text-align: center; font-size: .9rem; color: #fff; background: var(--ink); }
+.site-head { background: #fff; border-bottom: 1px solid var(--line); }
+.site-head .wrap-page { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 2rem; padding: 1rem 0; }
+.brand { display: flex; align-items: center; gap: .6rem; font-weight: 700; color: var(--ink); text-decoration: none; }
+.site-nav { display: flex; gap: 1.25rem; }
+.site-nav a { padding: .35rem 0; text-decoration: none; }
+.site-nav a:hover { text-decoration: underline; }
+main { padding: 3rem 0 4rem; }
+.page-title { font-size: 2rem; }
+.hero { display: grid; grid-template-columns: 3fr 2fr; gap: 3rem; align-items: center; padding: 1rem 0 4rem; }
+.hero p { font-size: 1.2rem; color: var(--muted); max-width: 34rem; }
+.button { display: inline-block; padding: .8rem 1.4rem; font-weight: 600; color: #fff; background: var(--cyan); border-radius: 4px; text-decoration: none; }
+.button:hover { background: #004c60; }
+.proof { width: 100%; height: auto; }
+.offer { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; padding: 3rem 0; border-top: 1px solid var(--line); }
+.offer ul { margin: 0; padding-left: 1.2rem; }
+.offer li { margin-bottom: .6rem; }
+.price { font-size: 2.6rem; font-weight: 700; line-height: 1; margin: 0 0 .5rem; }
+.site-foot { padding: 2rem 0; font-size: .95rem; color: var(--muted); border-top: 1px solid var(--line); }
+@media (max-width: 700px) { .hero, .offer { grid-template-columns: 1fr; gap: 1.5rem; } main { padding-top: 2rem; } }

@@ -1,0 +1,11 @@
+{
+  "name": "membership-demo",
+  "private": true,
+  "description": "A made-up membership business on WordPress with a client portal, Stripe test billing and AI chat.",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "start": "bash bin/start.sh",
+    "reset": "rm -rf .local/site",
+    "test": "node --test --test-concurrency=1 tests/"
+  }
+}
