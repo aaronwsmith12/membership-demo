@@ -54,7 +54,7 @@ Use test mode only. The plugin refuses live keys.
 4. In a second terminal, run this and leave it open. It prints a webhook secret (`whsec_...`).
 
    ```bash
-   stripe listen --forward-to http://127.0.0.1:9420/wp-json/client-portal/v1/stripe-webhook
+   stripe listen --events checkout.session.completed,customer.subscription.created,customer.subscription.updated,customer.subscription.deleted --forward-to http://127.0.0.1:9420/wp-json/client-portal/v1/stripe-webhook
    ```
 
 5. In `keys.local.php`, remove the `//` from both Stripe lines and paste in the secret key and the webhook secret.
@@ -63,6 +63,8 @@ Use test mode only. The plugin refuses live keys.
 8. Sign up as a new client and pay with card `4242 4242 4242 4242`, any future date and any CVC.
 
 You don't need to create a product or price. Checkout sends them.
+
+If `stripe listen` was closed when you paid, the membership stays closed. Start it again, find the event with `stripe events list --limit 10`, and send it again with `stripe events resend evt_...`.
 
 For real AI answers, add a Claude API key to the `ATS_API_KEY` line in the same file.
 
