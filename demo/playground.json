@@ -1,0 +1,92 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Proofmark Print Club demo",
+    "author": "aaronwsmith12"
+  },
+  "landingPage": "/login/",
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "features": {
+    "networking": true
+  },
+  "steps": [
+    {
+      "step": "mkdir",
+      "path": "/portal-files"
+    },
+    {
+      "step": "mkdir",
+      "path": "/portal-demo"
+    },
+    {
+      "step": "writeFiles",
+      "writeToPath": "/portal-demo",
+      "filesTree": {
+        "resource": "git:directory",
+        "url": "https://github.com/aaronwsmith12/membership-demo",
+        "ref": "main",
+        "refType": "branch",
+        "path": "demo"
+      }
+    },
+    {
+      "step": "writeFile",
+      "path": "/wordpress/wp-content/mu-plugins/client-portal-demo.php",
+      "data": "<?php\nrequire '/portal-demo/mu-plugin.php';\nadd_filter( 'the_content', function ( $content ) {\n\tif ( is_page( 'login' ) && ! is_user_logged_in() ) {\n\t\t$content = '<p><strong>Demo login:</strong> maya@aldercafe.example, password proofmark-demo-1</p>' . $content;\n\t}\n\treturn $content;\n} );\n"
+    },
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "git:directory",
+        "url": "https://github.com/aaronwsmith12/membership-demo",
+        "ref": "main",
+        "refType": "branch",
+        "path": "theme"
+      },
+      "options": {
+        "activate": true,
+        "targetFolderName": "proofmark"
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "git:directory",
+        "url": "https://github.com/aaronwsmith12/membership-demo",
+        "ref": "main",
+        "refType": "branch",
+        "path": "plugin"
+      },
+      "options": {
+        "activate": true,
+        "targetFolderName": "client-portal"
+      }
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "git:directory",
+        "url": "https://github.com/aaronwsmith12/ai-integration",
+        "ref": "main",
+        "refType": "branch"
+      },
+      "options": {
+        "activate": true,
+        "targetFolderName": "ask-this-site"
+      }
+    },
+    {
+      "step": "setSiteOptions",
+      "options": {
+        "permalink_structure": "/%postname%/"
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/portal-demo/seed.php';"
+    }
+  ]
+}
