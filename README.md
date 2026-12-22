@@ -36,12 +36,12 @@ Emails aren't sent. Read them under **Client Portal > Demo mailbox** as admin. T
 - **Guides:** members only, each one ticked or not for the AI chat
 - **AI chat:** 15 questions a day per person and 200 a month per team, plus the chat plugin's monthly spending cap
 
-## What still needs real test keys
+## What has been tried with real keys
 
-The Stripe and Claude calls are tested against stand-ins, not the real services. Until someone adds keys, these are unproven:
+The automated tests use stand-ins for Stripe and Claude. These were also checked by hand against the real services, with test keys for Stripe:
 
 - Paying on Stripe's own test page and getting the webhook back
-- Stripe's page for changing a card or cancelling
+- Opening Stripe's billing page and cancelling a plan
 - A real Claude answer inside this portal
 
 ## Add Stripe test keys
