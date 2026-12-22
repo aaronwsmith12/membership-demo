@@ -35,7 +35,7 @@
     {
       "step": "writeFile",
       "path": "/wordpress/wp-content/mu-plugins/client-portal-demo.php",
-      "data": "<?php\nrequire '/portal-demo/mu-plugin.php';\nadd_filter( 'the_content', function ( $content ) {\n\tif ( is_page( 'login' ) && ! is_user_logged_in() ) {\n\t\t$content = '<p><strong>Demo login:</strong> maya@aldercafe.example, password proofmark-demo-1</p>' . $content;\n\t}\n\treturn $content;\n} );\n"
+      "data": "<?php\nrequire '/portal-demo/mu-plugin.php';\nadd_filter( 'the_content', function ( $content ) {\n\tif ( is_page( 'login' ) && ! is_user_logged_in() ) {\n\t\t$content = '<p><strong>Demo login</strong><br>Email: <code>maya@aldercafe.example</code><br>Password: <code>proofmark-demo-1</code></p>' . $content;\n\t}\n\treturn $content;\n} );\n"
     },
     {
       "step": "installTheme",
